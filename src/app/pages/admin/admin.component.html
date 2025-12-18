@@ -1,0 +1,37 @@
+<div class="admin-dashboard">
+  <div class="admin-container" [class.sidebar-collapsed]="sidebarCollapsed" [class.mobile]="isMobile" [class.notifications-open]="notificationsPanelOpen">
+    <app-admin-sidebar
+      [collapsed]="sidebarCollapsed"
+      [isMobile]="isMobile"
+      (toggleSidebar)="toggleSidebar()">
+    </app-admin-sidebar>
+
+    <div class="admin-content">
+      <app-admin-header
+        [isMobile]="isMobile"
+        (toggleSidebar)="toggleSidebar()"
+        (toggleNotifications)="toggleNotificationsPanel()">
+      </app-admin-header>
+
+      <main class="admin-main" [@fadeInAnimation]>
+        <router-outlet></router-outlet>
+      </main>
+
+      <app-admin-footer></app-admin-footer>
+    </div>
+
+    <!-- Notifications Panel -->
+    <app-notifications-panel
+      *ngIf="notificationsPanelOpen"
+      (close)="toggleNotificationsPanel()">
+    </app-notifications-panel>
+  </div>
+</div>
+
+  <!-- Mobile overlay with improved animation -->
+  <div class="mobile-overlay"
+       *ngIf="isMobile && !sidebarCollapsed"
+       (click)="toggleSidebar()"
+       [@fadeInOut]="'in'">
+  </div>
+

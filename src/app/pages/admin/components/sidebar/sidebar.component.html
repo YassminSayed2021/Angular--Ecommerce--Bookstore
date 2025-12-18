@@ -1,0 +1,145 @@
+<aside class="admin-sidebar" [class.collapsed]="collapsed" [class.mobile]="isMobile">
+  <!-- Mobile header with close button -->
+  <div class="mobile-header" *ngIf="isMobile">
+    <button class="close-btn" (click)="onToggleSidebar()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="sidebar-header">
+    <div class="logo" [class.collapsed]="collapsed">
+      <a [routerLink]="['/']">
+        <img src="assets/logo2-transparent.png" alt="BookShelf Logo" class="logo-image" [class.collapsed]="collapsed">
+      </a>
+    </div>
+  </div>
+
+  <!-- User Info Section -->
+  <div class="user-info-section" [class.collapsed]="collapsed">
+    <div class="user-avatar">
+      <i class="fas fa-user-circle"></i>
+    </div>
+    <div class="user-details" *ngIf="!collapsed" @fadeAnimation>
+      <div class="user-name">{{ userInfo.firstName }} {{ userInfo.lastName || 'Admin' }}</div>
+      <div class="user-email">{{ userInfo.email }}</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Dashboard -->
+    <div class="nav-section">
+      <a [routerLink]="'/admin/dashboard'" routerLinkActive="active" [title]="collapsed ? 'Dashboard' : ''">
+        <i class="fas fa-tachometer-alt"></i>
+        <span *ngIf="!collapsed" @fadeAnimation>Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Content Management -->
+    <div class="nav-section" *ngIf="!collapsed">
+      <div class="nav-section-header" (click)="toggleSection('content')">
+        <span>Content Management</span>
+        <i class="fas" [ngClass]="{'fa-chevron-down': !collapsedSections['content'], 'fa-chevron-right': collapsedSections['content']}"></i>
+      </div>
+      <!-- Add this inside the Content Management section -->
+      <div class="nav-section-content" [ngClass]="{'collapsed': collapsedSections['content']}" @expandCollapse>
+        <a [routerLink]="'/admin/books'" routerLinkActive="active">
+          <i class="fas fa-book"></i>
+          <span>Books</span>
+        </a>
+        <a [routerLink]="'/admin/categories'" routerLinkActive="active">
+          <i class="fas fa-tags"></i>
+          <span>Categories</span>
+        </a>
+      </div>
+
+      <!-- Also add this to the collapsed icons section -->
+      <div class="nav-section collapsed-icons" *ngIf="collapsed">
+        <a [routerLink]="'/admin/books'" routerLinkActive="active" title="Books">
+          <i class="fas fa-book"></i>
+        </a>
+        <a [routerLink]="'/admin/categories'" routerLinkActive="active" title="Categories">
+          <i class="fas fa-tags"></i>
+        </a>
+        <a [routerLink]="'/admin/bestsellers'" routerLinkActive="active" title="Bestsellers">
+          <i class="fas fa-star"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsed content items -->
+    <div class="nav-section collapsed-icons" *ngIf="collapsed">
+      <a [routerLink]="'/admin/books'" routerLinkActive="active" title="Books">
+        <i class="fas fa-book"></i>
+      </a>
+      <a [routerLink]="'/admin/categories'" routerLinkActive="active" title="Categories">
+        <i class="fas fa-tags"></i>
+      </a>
+    </div>
+
+    <!-- Order Management -->
+    <div class="nav-section" *ngIf="!collapsed">
+      <div class="nav-section-header" (click)="toggleSection('orders')">
+        <span>Order Management</span>
+        <i class="fas" [ngClass]="{'fa-chevron-down': !collapsedSections['orders'], 'fa-chevron-right': collapsedSections['orders']}"></i>
+      </div>
+      <div class="nav-section-content" [ngClass]="{'collapsed': collapsedSections['orders']}" @expandCollapse>
+        <a [routerLink]="'/admin/orders'" routerLinkActive="active">
+          <i class="fas fa-shopping-cart"></i>
+          <span>Orders</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsed order items -->
+    <div class="nav-section collapsed-icons" *ngIf="collapsed">
+      <a [routerLink]="'/admin/orders'" routerLinkActive="active" title="Orders">
+        <i class="fas fa-shopping-cart"></i>
+      </a>
+    </div>
+
+    <!-- User Management -->
+    <div class="nav-section" *ngIf="!collapsed">
+      <div class="nav-section-header" (click)="toggleSection('users')">
+        <span>User Management</span>
+        <i class="fas" [ngClass]="{'fa-chevron-down': !collapsedSections['users'], 'fa-chevron-right': collapsedSections['users']}"></i>
+      </div>
+      <div class="nav-section-content" [ngClass]="{'collapsed': collapsedSections['users']}" @expandCollapse>
+        <a [routerLink]="'/admin/users'" routerLinkActive="active">
+          <i class="fas fa-users"></i>
+          <span>Regular Users</span>
+        </a>
+        <a [routerLink]="'/admin/admins'" routerLinkActive="active">
+          <i class="fas fa-user-shield"></i>
+          <span>Admins</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Collapsed user items -->
+    <div class="nav-section collapsed-icons" *ngIf="collapsed">
+      <a [routerLink]="'/admin/users'" routerLinkActive="active" title="Regular Users">
+        <i class="fas fa-users"></i>
+      </a>
+      <a [routerLink]="'/admin/admins'" routerLinkActive="active" title="Admins">
+        <i class="fas fa-user-shield"></i>
+      </a>
+    </div>
+
+    <!-- Reviews -->
+    <div class="nav-section">
+      <a [routerLink]="'/admin/reviews'" routerLinkActive="active" [title]="collapsed ? 'Reviews' : ''">
+        <i class="fas fa-star"></i>
+        <span *ngIf="!collapsed" @fadeAnimation>Reviews</span>
+      </a>
+    </div>
+
+
+    <!-- Collapse/Expand toggle -->
+    <div class="sidebar-toggle">
+      <button (click)="onToggleSidebar()" class="collapse-button" [title]="collapsed ? 'Expand' : 'Collapse'">
+        <i class="fas" [ngClass]="collapsed ? 'fa-angle-right' : 'fa-angle-left'"></i>
+      </button>
+    </div>
+  </nav>
+</aside>
+

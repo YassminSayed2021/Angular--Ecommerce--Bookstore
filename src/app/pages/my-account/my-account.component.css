@@ -1,0 +1,261 @@
+/* Main Container */
+.my-account-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* Welcome Section */
+.welcome-section {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.welcome-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.welcome-header h1 {
+  color: #d35400;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.welcome-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Section Card */
+.section-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.section-header h2 {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.section-header h2 i {
+  color: #d35400;
+  margin-right: 10px;
+}
+
+.section-header p {
+  color: #666;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Form Styling */
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a4a4a;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background: white;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.form-group input:hover:not([readonly]) {
+  border-color: #d35400;
+}
+
+.form-group input:focus:not([readonly]) {
+  border-color: #d35400;
+  box-shadow: 0 0 0 3px rgba(211, 84, 0, 0.1);
+}
+
+/* Readonly Input Styling */
+.form-group input[readonly] {
+  background-color: #f9f9f9;
+  border-color: #ddd;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* Button Styling */
+.primary-btn {
+  background-color: #d35400;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.3s ease;
+  margin-top: 10px;
+  align-self: flex-start;
+}
+
+.primary-btn:hover {
+  background-color: #e67e22;
+}
+
+.primary-btn i {
+  font-size: 14px;
+}
+
+/* Success Message */
+.success-message {
+  display: flex;
+  align-items: center;
+  color: #2ecc71;
+  font-size: 14px;
+  margin-top: 15px;
+  padding: 10px;
+  background-color: rgba(46, 204, 113, 0.1);
+  border-radius: 4px;
+}
+
+.success-message i {
+  margin-right: 8px;
+}
+
+/* Notifications */
+.notifications {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notification {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  min-width: 300px;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.success-notification {
+  border-left: 4px solid #2ecc71;
+}
+
+.notification i {
+  color: #2ecc71;
+  margin-right: 10px;
+  font-size: 18px;
+}
+
+.notification-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-spinner i {
+  color: #d35400;
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .section-card {
+    padding: 20px 15px;
+  }
+
+  .welcome-header h1 {
+    font-size: 24px;
+  }
+
+  .primary-btn {
+    width: 100%;
+  }
+}
+
+/* Error Message */
+.error-message {
+  display: flex;
+  align-items: center;
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 5px;
+  padding: 5px 0;
+}
+
+.error-message i {
+  margin-right: 5px;
+  font-size: 14px;
+}
+
+.form-group input.ng-invalid.ng-touched {
+  border-color: #e74c3c;
+}

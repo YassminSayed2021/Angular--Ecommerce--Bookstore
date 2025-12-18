@@ -1,0 +1,363 @@
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: linear-gradient(to right, #ff7043 0%, #ffab91 100%); /* Lighter, more relief orange-red */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  color: #fff7f0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.sidebar-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Always show sidebar toggle on all screen sizes */
+.sidebar-toggle.mobile {
+  display: block;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumb i {
+  margin: 0 8px;
+  font-size: 12px;
+}
+
+.breadcrumb span:last-child {
+  color: white;
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.theme-toggle {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+  color: white;
+}
+
+.btn-outline-primary {
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-outline-primary:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* Notification Styles */
+.notification-dropdown {
+  margin-right: 15px;
+}
+
+.notification-btn {
+  position: relative;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.notification-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #ff3860;
+  color: white;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.notification-menu {
+  width: 320px;
+  padding: 0;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.notification-header h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: #ff7043;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notification-item {
+  display: flex;
+  padding: 12px 15px;
+  border-bottom: 1px solid #f1f1f1;
+  transition: background-color 0.2s;
+}
+
+.notification-item:hover {
+  background-color: #f8f9fa;
+}
+
+.notification-item.unread {
+  background-color: rgba(255, 112, 67, 0.05);
+}
+
+.notification-icon {
+  margin-right: 12px;
+  width: 30px;
+  height: 30px;
+  background-color: rgba(255, 112, 67, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-icon i {
+  color: #ff7043;
+}
+
+.notification-content {
+  flex: 1;
+}
+
+.notification-message {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+.notification-time {
+  margin: 0;
+  font-size: 12px;
+  color: #888;
+}
+
+.no-notifications {
+  padding: 20px;
+  text-align: center;
+  color: #888;
+}
+
+.view-all-mobile {
+  text-align: center;
+  font-weight: 500;
+  color: #ff7043;
+}
+
+@media (max-width: 576px) {
+  .notification-menu {
+    width: 280px;
+  }
+}
+
+.user-dropdown {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  gap: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+}
+
+.user-dropdown:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #e12503;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: white;
+  margin: 0 4px;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  min-width: 200px;
+  padding: 8px 0;
+  margin-top: 10px;
+  /* background-color: var(--surface-color); */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.dropdown-item:hover {
+  background-color: rgba(225, 37, 3, 0.1);
+  color: #e12503;
+}
+
+.dropdown-divider {
+  margin: 8px 0;
+  border-color: var(--border-color);
+}
+
+/* Enhance mobile responsive adjustments */
+@media (max-width: 992px) {
+  .admin-header {
+    padding: 12px 15px;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-header {
+    padding: 12px 15px;
+  }
+
+  .breadcrumb {
+    display: none;
+  }
+
+  .btn-text {
+    display: none;
+  }
+
+  .user-name {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .btn {
+    padding: 8px;
+  }
+
+  .header-actions .btn:not(.notification-btn):not(.user-dropdown):not(.theme-toggle) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-header {
+    padding: 10px 12px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .btn {
+    padding: 6px;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .sidebar-toggle {
+    display: block;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
